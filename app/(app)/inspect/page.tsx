@@ -3,10 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { DraftOutput } from '@/lib/schemas/draft'
 import type { FindingInput, UnitCandidate } from '@/lib/schemas/shared'
+import type { UnitOption } from '@/lib/units/repository'
 import type { VapiSession } from '@/lib/vapi/config'
 import { CaptureScreen } from '@/components/voice/CaptureScreen'
 import { ReadbackScreen } from '@/components/voice/ReadbackScreen'
 import { ResultScreen } from '@/components/voice/ResultScreen'
+import { EmptyInspectState } from '@/components/voice/EmptyInspectState'
 import type { MicState } from '@/components/voice/MicButton'
 
 type Phase = 'capture' | 'readback' | 'result'
@@ -15,6 +17,14 @@ interface VapiInstance {
   start: (assistant?: string) => Promise<unknown>
   stop: () => void
   on: (event: string, listener: (payload: unknown) => void) => void
+}
+
+// How a draft is requested: the voice path supplies a spoken unitReference; the
+// trusted picker supplies a selectedUnitId. Exactly one is set per request.
+interface DraftArgs {
+  unitReference?: string
+  selectedUnitId?: string
+  findings: FindingInput[]
 }
 
 /**
@@ -59,6 +69,7 @@ export default function InspectPage() {
   const [micState, setMicState] = useState<MicState>('idle')
   const [transcript, setTranscript] = useState('')
   const [vapiSession, setVapiSession] = useState<VapiSession | null>(null)
+  const [units, setUnits] = useState<UnitOption[] | null>(null)
 
   const idempotencyKeyRef = useRef<string>(crypto.randomUUID())
   const vapiRef = useRef<VapiInstance | null>(null)
@@ -71,6 +82,14 @@ export default function InspectPage() {
         if (active) setVapiSession(data)
       })
       .catch(() => {})
+    fetch('/api/units')
+      .then((res) => (res.ok ? res.json() : { units: [] }))
+      .then((data: { units?: UnitOption[] }) => {
+        if (active) setUnits(data.units ?? [])
+      })
+      .catch(() => {
+        if (active) setUnits([])
+      })
     return () => {
       active = false
     }
@@ -78,7 +97,7 @@ export default function InspectPage() {
 
   const voiceEnabled = Boolean(vapiSession?.publicKey && vapiSession?.assistantId)
 
-  const runDraft = useCallback(async (unitReference: string, findings: FindingInput[]) => {
+  const runDraft = useCallback(async (args: DraftArgs) => {
     setBusy(true)
     setError(null)
     setMicState('processing')
@@ -87,8 +106,9 @@ export default function InspectPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          unit_reference: unitReference,
-          findings,
+          unit_reference: args.unitReference,
+          selected_unit_id: args.selectedUnitId,
+          findings: args.findings,
           client_idempotency_key: idempotencyKeyRef.current,
         }),
       })
@@ -163,7 +183,10 @@ export default function InspectPage() {
   const chooseCandidate = useCallback(
     (candidate: UnitCandidate) => {
       if (!draft) return
-      runDraft(`${candidate.unit_label} at ${candidate.property_name}`, draft.findings)
+      // Unchanged voice-clarification behavior: re-draft with the chosen unit's
+      // spoken reference. The deterministic selected_unit_id path is reserved for
+      // the manual picker (the additive, trusted UI selection).
+      runDraft({ unitReference: `${candidate.unit_label} at ${candidate.property_name}`, findings: draft.findings })
     },
     [draft, runDraft],
   )
@@ -192,7 +215,7 @@ export default function InspectPage() {
           setTranscript((prev) => (prev ? `${prev} ${text}` : text))
         }
         const draftArgs = extractDraftArgs(payload)
-        if (draftArgs) runDraft(draftArgs.unit_reference, draftArgs.findings)
+        if (draftArgs) runDraft({ unitReference: draftArgs.unit_reference, findings: draftArgs.findings })
       })
       await instance.start(vapiSession.assistantId)
     } catch {
@@ -204,15 +227,32 @@ export default function InspectPage() {
   return (
     <>
       {phase === 'capture' ? (
-        <CaptureScreen
-          voiceEnabled={voiceEnabled}
-          micState={micState}
-          transcript={transcript}
-          busy={busy}
-          error={error}
-          onToggleMic={toggleMic}
-          onSubmit={runDraft}
-        />
+        units === null ? (
+          <section className="flex flex-col gap-6">
+            <header>
+              <h1 className="text-3xl font-semibold">New inspection</h1>
+            </header>
+            <p
+              className="rounded-card border border-border bg-surface p-4 text-muted shadow-card"
+              aria-live="polite"
+            >
+              Loading your units…
+            </p>
+          </section>
+        ) : units.length === 0 ? (
+          <EmptyInspectState />
+        ) : (
+          <CaptureScreen
+            voiceEnabled={voiceEnabled}
+            micState={micState}
+            transcript={transcript}
+            busy={busy}
+            error={error}
+            units={units}
+            onToggleMic={toggleMic}
+            onSubmit={(selectedUnitId, findings) => runDraft({ selectedUnitId, findings })}
+          />
+        )
       ) : null}
 
       {phase === 'readback' && draft ? (

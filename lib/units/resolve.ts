@@ -112,3 +112,25 @@ export async function resolveUnit(
     candidates: pool.slice(0, MAX_CANDIDATES).map((entry) => toCandidate(entry.unit)),
   }
 }
+
+/**
+ * Deterministic resolution for the trusted UI unit picker. Looks up a unit by
+ * its exact id on the caller's RLS-scoped client — a foreign/unknown id returns
+ * nothing, so it can never resolve another org's unit. The model/voice path
+ * never calls this (it supplies a spoken unit_reference, not a unit_id).
+ */
+export async function resolveUnitById(
+  supabase: SupabaseClient<Database>,
+  unitId: string,
+): Promise<ResolveUnitResult> {
+  const { data, error } = await supabase
+    .from('units')
+    .select('id, unit_label, property:properties(id, name, address_line1, city)')
+    .eq('id', unitId)
+    .maybeSingle()
+  if (error) throw new Error(`Unit lookup failed: ${error.message}`)
+  if (!data) return { status: 'needs_clarification', candidates: [] }
+
+  const unit = data as unknown as RawUnitRow
+  return { status: 'resolved', resolved: toCandidate(unit), candidates: [] }
+}

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import type { FindingInput, FindingClassification, SeverityLevel } from '@/lib/schemas/shared'
+import type { UnitOption } from '@/lib/units/repository'
 import { Button } from '@/components/ui/Button'
 import { MicButton, type MicState } from '@/components/voice/MicButton'
 
@@ -11,8 +12,10 @@ interface CaptureScreenProps {
   transcript: string
   busy: boolean
   error: string | null
+  units: UnitOption[]
   onToggleMic: () => void
-  onSubmit: (unitReference: string, findings: FindingInput[]) => void
+  /** Manual path: the picked unit id (server re-verifies it) + the findings. */
+  onSubmit: (selectedUnitId: string, findings: FindingInput[]) => void
 }
 
 interface DraftRow {
@@ -31,10 +34,11 @@ export function CaptureScreen({
   transcript,
   busy,
   error,
+  units,
   onToggleMic,
   onSubmit,
 }: CaptureScreenProps) {
-  const [unitReference, setUnitReference] = useState('')
+  const [selectedUnitId, setSelectedUnitId] = useState('')
   const [rows, setRows] = useState<DraftRow[]>([{ ...NEW_ROW }])
 
   function updateRow(index: number, patch: Partial<DraftRow>) {
@@ -56,17 +60,19 @@ export function CaptureScreen({
         classification: row.classification,
         severity: row.classification === 'needs_work_order' ? row.severity : undefined,
       }))
-    if (!unitReference.trim() || findings.length === 0) return
-    onSubmit(unitReference.trim(), findings)
+    if (!selectedUnitId || findings.length === 0) return
+    onSubmit(selectedUnitId, findings)
   }
 
-  const canSubmit = unitReference.trim().length > 0 && rows.some((row) => row.description.trim().length > 0)
+  const canSubmit = selectedUnitId.length > 0 && rows.some((row) => row.description.trim().length > 0)
 
   return (
     <section className="flex flex-col gap-6">
       <header>
         <h1 className="text-3xl font-semibold">New inspection</h1>
-        <p className="text-muted">Say the unit, then each finding. Or enter them below.</p>
+        <p className="text-muted">
+          {voiceEnabled ? 'Say the unit, then each finding. Or enter them below.' : 'Pick the unit, then add each finding.'}
+        </p>
       </header>
 
       {voiceEnabled ? (
@@ -85,13 +91,20 @@ export function CaptureScreen({
 
       <div className="flex flex-col gap-4">
         <label className="flex flex-col gap-1 text-sm font-medium">
-          Unit reference
-          <input
+          Unit
+          <select
             className={FIELD}
-            placeholder="unit 4B at 22 Riverside"
-            value={unitReference}
-            onChange={(event) => setUnitReference(event.target.value)}
-          />
+            value={selectedUnitId}
+            onChange={(event) => setSelectedUnitId(event.target.value)}
+            aria-label="Unit"
+          >
+            <option value="">Choose a unit…</option>
+            {units.map((unit) => (
+              <option key={unit.unit_id} value={unit.unit_id}>
+                {unit.unit_label} — {unit.property_name}
+              </option>
+            ))}
+          </select>
         </label>
 
         <div className="flex flex-col gap-3">
