@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/*
+ * Field UI design tokens — a restrained, professional, field-optimized system.
+ * Light only by design: sunlight readability and guaranteed AA contrast beat a
+ * dark theme for outdoor phone use. Pull from these tokens; never hardcode.
+ */
+@theme {
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-border: #e2e6eb;
+  --color-text: #111418;
+  --color-muted: #56606e;
+
+  --color-primary: #1a5fd0;
+  --color-primary-hover: #154fb0;
+  --color-primary-active: #103f8c;
+  --color-on-primary: #ffffff;
+
+  --color-confirm: #0b6b2f;
+  --color-confirm-hover: #095a27;
+  --color-on-confirm: #ffffff;
+  --color-cancel: #b42318;
+  --color-cancel-hover: #971b12;
+
+  /* Severity — always paired with a text label, never color alone */
+  --color-sev-low: #475467;
+  --color-sev-low-surface: #eef1f5;
+  --color-sev-medium: #92500a;
+  --color-sev-medium-surface: #fdf2e3;
+  --color-sev-high: #b42318;
+  --color-sev-high-surface: #fee4e2;
+
+  /* Priority — escalating saturation; urgent = red */
+  --color-pri-low: #475467;
+  --color-pri-low-surface: #eef1f5;
+  --color-pri-medium: #1a5fd0;
+  --color-pri-medium-surface: #e7effd;
+  --color-pri-high: #92500a;
+  --color-pri-high-surface: #fdf2e3;
+  --color-pri-urgent: #b42318;
+  --color-pri-urgent-surface: #fee4e2;
+
+  --radius-control: 10px;
+  --radius-card: 12px;
+
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.1);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px; /* field-readability floor — never below 16 */
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Always-visible focus for keyboard users (WCAG 2.1 AA). */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

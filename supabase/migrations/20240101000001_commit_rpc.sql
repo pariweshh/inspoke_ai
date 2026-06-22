@@ -1,0 +1,1 @@
+../../db/migrations/0002_commit_inspection_rpc.sql
