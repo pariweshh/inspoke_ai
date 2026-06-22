@@ -1,6 +1,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/types/database.types'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
+import { createSupabaseAdminClient } from '@/lib/supabase/admin'
+import { ensureOrgForUser } from '@/lib/auth/onboard'
 
 export interface SessionContext {
   userId: string
@@ -14,7 +16,8 @@ export interface SessionContext {
  * `organization_id` comes ONLY from here (the DB profile keyed to the verified
  * auth user) — never from the model, transcript, or client input.
  * Uses getUser() (contacts the Auth server to verify the token), not getSession().
- * Returns null when unauthenticated or the user has no org profile.
+ * Returns null only when unauthenticated. A verified user with no profile is
+ * onboarded here (one org + an 'owner' profile) — the self-serve signup safety net.
  */
 export async function getSessionContext(): Promise<SessionContext | null> {
   const supabase = await createSupabaseServerClient()
@@ -25,12 +28,19 @@ export async function getSessionContext(): Promise<SessionContext | null> {
   } = await supabase.auth.getUser()
   if (error || !user) return null
 
-  const { data: profile, error: profileError } = await supabase
+  const { data: profile } = await supabase
     .from('users')
     .select('organization_id')
     .eq('id', user.id)
-    .single()
-  if (profileError || !profile) return null
+    .maybeSingle()
+  if (profile) {
+    return { userId: user.id, orgId: profile.organization_id, supabase }
+  }
 
-  return { userId: user.id, orgId: profile.organization_id, supabase }
+  // Safety net: a verified user with no profile (a partial signup, or a user
+  // created out of band) is onboarded on the spot, so they're never locked out.
+  // The service role is used only for this onboarding write.
+  const admin = createSupabaseAdminClient()
+  const orgId = await ensureOrgForUser(admin, user.id, user.email ?? '')
+  return { userId: user.id, orgId, supabase }
 }

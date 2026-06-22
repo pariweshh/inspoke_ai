@@ -61,6 +61,18 @@ npm run dev                     # http://localhost:3000
 Sign in with the seeded account: **inspector@demo.test / Password123!**
 Seeded units: `4B`, `5A`, `12C` at "Riverside Apartments" (22 Riverside, Sydney).
 
+## Register a test account
+
+Self-serve signup provisions an organization and an **owner** profile automatically — no seeding required:
+
+1. `npm run dev`, open the landing page, and click **Get started** (or go to `/register`).
+2. Enter any email and a password (8+ characters), then submit.
+3. You're signed in with a fresh organization and dropped at `/inspect`, ready to run an inspection.
+
+Onboarding is idempotent and self-healing: a signed-in user who somehow has no profile is onboarded on
+their next request (the session-init safety net in `lib/auth/session.ts`). `organization_id` and `role`
+are always assigned server-side, and the service role is used only for this onboarding write.
+
 Regenerate DB types after any schema change: `supabase gen types typescript --local > types/database.types.ts`.
 
 ## Voice (optional)
