@@ -16,7 +16,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     <div className="flex min-h-dvh flex-col">
       <header className="flex items-center justify-between border-b border-border bg-surface px-4 py-3">
         <Link href="/inspect" className="font-semibold">
-          FieldVoice
+          Inspoke
         </Link>
         <SignOutButton />
       </header>

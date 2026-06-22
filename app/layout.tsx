@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "FieldVoice — hands-free property inspections",
+  title: "Inspoke — Hands-Free Property & Facilities Inspections",
   description:
-    "Walk the unit, talk, and your inspection turns into work orders before you reach the parking lot.",
+    "Walk the unit, speak, and Inspoke turns your inspection findings into work orders. Voice-first inspection software for property and facilities teams.",
 };
 
 export default function RootLayout({

@@ -1,4 +1,4 @@
-# FieldVoice — voice-first property & facilities inspections
+# Inspoke — voice-first property & facilities inspections
 
 A multi-tenant, voice-first AI copilot for field inspections. An inspector speaks a unit
 inspection; it becomes draft findings + proposed work orders; the inspector confirms; it commits.
