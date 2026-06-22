@@ -1,0 +1,24 @@
+- generic [active] [ref=e1]:
+  - alert [ref=e14]
+  - generic [ref=e16]:
+    - banner [ref=e17]:
+      - link "Inspoke" [ref=e18] [cursor=pointer]:
+        - /url: /inspect
+      - generic [ref=e19]:
+        - navigation "Primary" [ref=e20]:
+          - link "Inspect" [ref=e21] [cursor=pointer]:
+            - /url: /inspect
+          - link "Properties" [ref=e22] [cursor=pointer]:
+            - /url: /properties
+        - button "Sign out" [ref=e23]
+    - main [ref=e24]:
+      - generic [ref=e32]:
+        - generic [ref=e33]:
+          - generic [ref=e34]:
+            - heading "Properties" [level=1] [ref=e35]
+            - paragraph [ref=e36]: Manage the properties and units you inspect.
+          - button "+ Add" [ref=e37]
+        - generic [ref=e38]:
+          - heading "No properties yet" [level=2] [ref=e39]
+          - paragraph [ref=e40]: Add your first property, then add the units you’ll inspect.
+          - button "Add your first property" [ref=e41]

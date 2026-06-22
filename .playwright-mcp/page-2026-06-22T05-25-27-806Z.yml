@@ -1,0 +1,46 @@
+- generic [active] [ref=e1]:
+  - alert [ref=e14]
+  - generic [ref=e16]:
+    - banner [ref=e17]:
+      - link "Inspoke" [ref=e18] [cursor=pointer]:
+        - /url: /inspect
+      - generic [ref=e19]:
+        - navigation "Primary" [ref=e20]:
+          - link "Inspect" [ref=e21] [cursor=pointer]:
+            - /url: /inspect
+          - link "Properties" [ref=e22] [cursor=pointer]:
+            - /url: /properties
+        - button "Sign out" [ref=e23]
+    - main [ref=e24]:
+      - generic [ref=e69]:
+        - generic [ref=e70]:
+          - link "← All properties" [ref=e71] [cursor=pointer]:
+            - /url: /properties
+          - heading "Riverside Apartments" [level=1] [ref=e72]
+        - generic [ref=e73]:
+          - heading "Property details" [level=2] [ref=e74]
+          - generic [ref=e75]:
+            - generic [ref=e76]:
+              - generic [ref=e77]:
+                - text: Property name *
+                - generic [ref=e78]: (required)
+              - textbox "Property name (required)" [ref=e79]: Riverside Apartments
+            - generic [ref=e80]:
+              - generic [ref=e81]: Address
+              - textbox "Address" [ref=e82]: 22 Riverside
+            - generic [ref=e83]:
+              - generic [ref=e84]:
+                - generic [ref=e85]: City
+                - textbox "City" [ref=e86]: Sydney
+              - generic [ref=e87]:
+                - generic [ref=e88]: State
+                - textbox "State" [ref=e89]: NSW
+            - generic [ref=e90]:
+              - generic [ref=e91]: Postal code
+              - textbox "Postal code" [ref=e92]: "2000"
+            - button "Save changes" [ref=e94]
+        - generic [ref=e95]:
+          - generic [ref=e96]:
+            - heading "Units" [level=2] [ref=e97]
+            - button "+ Add unit" [ref=e111]
+          - paragraph [ref=e112]: No units yet. Add a unit to start inspecting it.

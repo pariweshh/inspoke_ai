@@ -1,0 +1,31 @@
+- generic [active] [ref=e1]:
+  - alert [ref=e14]
+  - generic [ref=e16]:
+    - banner [ref=e17]:
+      - link "Inspoke" [ref=e18] [cursor=pointer]:
+        - /url: /inspect
+      - button "Sign out" [ref=e19]
+    - main [ref=e20]:
+      - region "Confirm inspection" [ref=e39]:
+        - generic [ref=e40]:
+          - heading "Confirm inspection" [level=2] [ref=e41]
+          - paragraph [ref=e42]: Riverside Apartments · Unit 4B
+        - generic [ref=e43]:
+          - heading "Findings" [level=3] [ref=e44]
+          - list [ref=e45]:
+            - listitem [ref=e46]:
+              - generic [ref=e47]:
+                - paragraph [ref=e48]: "Kitchen: Kitchen tap is dripping"
+                - generic [ref=e49]: "Severity: Medium"
+        - generic [ref=e50]:
+          - heading "Work orders to create (1)" [level=3] [ref=e51]
+          - list [ref=e52]:
+            - listitem [ref=e53]:
+              - generic [ref=e54]:
+                - generic [ref=e55]:
+                  - paragraph [ref=e56]: "Kitchen: Kitchen tap is dripping"
+                  - paragraph [ref=e57]: "Location: kitchen"
+                - generic [ref=e58]: "Priority: Medium"
+        - generic [ref=e60]:
+          - button "Confirm & create" [ref=e61]
+          - button "Cancel / re-dictate" [ref=e62]

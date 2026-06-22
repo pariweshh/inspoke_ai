@@ -1,0 +1,26 @@
+- generic [active] [ref=e1]:
+  - alert [ref=e14]
+  - generic [ref=e16]:
+    - banner [ref=e17]:
+      - link "Inspoke" [ref=e18] [cursor=pointer]:
+        - /url: /inspect
+      - generic [ref=e19]:
+        - navigation "Primary" [ref=e20]:
+          - link "Inspect" [ref=e21] [cursor=pointer]:
+            - /url: /inspect
+          - link "Properties" [ref=e22] [cursor=pointer]:
+            - /url: /properties
+        - button "Sign out" [ref=e23]
+    - main [ref=e24]:
+      - generic [ref=e32]:
+        - generic [ref=e33]:
+          - generic [ref=e34]:
+            - heading "Properties" [level=1] [ref=e35]
+            - paragraph [ref=e36]: Manage the properties and units you inspect.
+          - button "+ Add" [ref=e63]
+        - list [ref=e64]:
+          - listitem [ref=e65]:
+            - link "Riverside Apartments 22 Riverside, Sydney, NSW, 2000" [ref=e66] [cursor=pointer]:
+              - /url: /properties/2bbb5e3e-7a3b-4b5b-84f7-07ce4655138e
+              - paragraph [ref=e67]: Riverside Apartments
+              - paragraph [ref=e68]: 22 Riverside, Sydney, NSW, 2000

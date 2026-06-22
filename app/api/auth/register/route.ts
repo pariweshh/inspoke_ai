@@ -3,6 +3,9 @@ import { createSupabaseAdminClient } from '@/lib/supabase/admin'
 import { ensureOrgForUser } from '@/lib/auth/onboard'
 import { registerInput } from '@/lib/schemas/register'
 
+// Uses the service-role Supabase client (Node-only); never the Edge runtime.
+export const runtime = 'nodejs'
+
 /**
  * Self-serve signup. Creates the auth user (service role, email pre-confirmed)
  * and immediately provisions their organization + 'owner' profile via

@@ -1,0 +1,18 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - heading "Sign in" [level=1] [ref=e4]
+      - paragraph [ref=e5]: Inspoke field inspection copilot
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - text: Email
+        - textbox "Email" [ref=e8]: inspector@demo.test
+      - generic [ref=e9]:
+        - text: Password
+        - textbox "Password" [ref=e10]: Password123!
+      - button "Signing in…" [disabled] [ref=e15]
+    - paragraph [ref=e12]:
+      - text: New to Inspoke?
+      - link "Create an account" [ref=e13] [cursor=pointer]:
+        - /url: /register
+  - alert [ref=e14]

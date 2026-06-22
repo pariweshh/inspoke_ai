@@ -1,0 +1,12 @@
+- generic [active] [ref=e1]:
+  - alert [ref=e14]
+  - generic [ref=e16]:
+    - banner [ref=e17]:
+      - link "Inspoke" [ref=e18] [cursor=pointer]:
+        - /url: /inspect
+      - button "Sign out" [ref=e19]
+    - main [ref=e20]:
+      - generic [ref=e63]:
+        - img [ref=e65]
+        - heading "Inspection saved. 1 work order created." [level=2] [ref=e67]
+        - button "Start next unit" [ref=e69]

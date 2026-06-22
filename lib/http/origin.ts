@@ -11,13 +11,27 @@ export function badOrigin(request: Request): NextResponse | null {
   const origin = request.headers.get('origin')
   if (!origin) return null
 
-  const allowed = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
+  let originHost: string
   try {
-    if (new URL(origin).origin !== new URL(allowed).origin) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
-    }
+    originHost = new URL(origin).host
   } catch {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   }
-  return null
+
+  // Same-origin requests are always safe — CSRF is a cross-origin attack, and a
+  // browser cannot forge the Origin header. On Vercel/proxies the public host
+  // the user actually requested arrives via x-forwarded-host. This lets the app
+  // work on any deployment domain (e.g. rotating preview URLs) without per-deploy
+  // config, while still blocking genuine cross-site POSTs.
+  const selfHost = request.headers.get('x-forwarded-host') ?? request.headers.get('host')
+  if (selfHost && originHost === selfHost) return null
+
+  // Otherwise fall back to the configured site allowlist.
+  const allowed = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
+  try {
+    if (new URL(allowed).host === originHost) return null
+  } catch {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+  }
+  return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
 }

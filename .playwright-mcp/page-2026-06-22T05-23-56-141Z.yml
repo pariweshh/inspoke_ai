@@ -1,0 +1,18 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - heading "Create your account" [level=1] [ref=e4]
+      - paragraph [ref=e5]: Start inspecting in minutes — you’ll get your own workspace.
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - text: Email
+        - textbox "Email" [ref=e8]: verify-2026-06-22@demo.test
+      - generic [ref=e9]:
+        - text: Password
+        - textbox "Password" [ref=e10]: Password123!
+      - button "Creating account…" [disabled] [ref=e15]
+    - paragraph [ref=e12]:
+      - text: Already have an account?
+      - link "Sign in" [ref=e13] [cursor=pointer]:
+        - /url: /login
+  - alert [ref=e14]
