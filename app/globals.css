@@ -41,6 +41,18 @@
   --color-pri-urgent: #b42318;
   --color-pri-urgent-surface: #fee4e2;
 
+  /* Work-order status — always paired with a text label, never color alone */
+  --color-status-open: #1a5fd0;
+  --color-status-open-surface: #e7effd;
+  --color-status-progress: #92500a;
+  --color-status-progress-surface: #fdf2e3;
+  --color-status-hold: #475467;
+  --color-status-hold-surface: #eef1f5;
+  --color-status-done: #0b6b2f;
+  --color-status-done-surface: #e6f4ea;
+  --color-status-cancelled: #56606e;
+  --color-status-cancelled-surface: #eef1f5;
+
   --radius-control: 10px;
   --radius-card: 12px;
 

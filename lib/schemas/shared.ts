@@ -24,6 +24,9 @@ export type SeverityLevel = z.infer<typeof severityLevel>
 export const workOrderPriority = z.enum(['low', 'medium', 'high', 'urgent'])
 export type WorkOrderPriority = z.infer<typeof workOrderPriority>
 
+export const workOrderStatus = z.enum(['open', 'in_progress', 'on_hold', 'completed', 'cancelled'])
+export type WorkOrderStatus = z.infer<typeof workOrderStatus>
+
 // ---------- Stable idempotency key for a single dictation attempt ----------
 export const idempotencyKey = z
   .string()
